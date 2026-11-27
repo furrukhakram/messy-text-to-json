@@ -83,11 +83,8 @@ def extract_job(job_text):
     raise ValueError("Failed to extract valid job data after 3 attempts.")
 def main():
     if len(sys.argv) < 2:
-        print(
-            'Usage: uv run extract.py "Paste job advertisement here"',
-            file=sys.stderr
-        )
-        sys.exit(1)
+        print("Error: Job advertisement cannot be empty.", file=sys.stderr)
+    sys.exit(1)
 
     job_text = " ".join(sys.argv[1:]).strip()
 
