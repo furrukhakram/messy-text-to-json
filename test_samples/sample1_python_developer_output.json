@@ -1,0 +1,50 @@
+[
+  {
+    "job_title": "Python Developer",
+    "company_name": "TechSolutions Pvt Ltd",
+    "location": "Islamabad",
+    "experience_years": 3,
+    "salary": "PKR 150,000 per month",
+    "email": "jobs@techsolutions.com"
+  },
+  {
+    "job_title": "Marketing Manager",
+    "company_name": null,
+    "location": null,
+    "experience_years": null,
+    "salary": null,
+    "email": "careers@example.com"
+  },
+  {
+    "job_title": "JAVA dev",
+    "company_name": "ABC Technologies",
+    "location": "Lahore",
+    "experience_years": 2,
+    "salary": "120k monthly",
+    "email": "hr@abctech.com"
+  },
+  {
+    "job_title": "Data Analyst" ,
+    "company_name": "DataVision Solutions",
+    "location": "Karachi",
+    "experience_years": 4,
+    "salary": "PKR 100,000 to PKR 160,000 per month",
+    "email": "careers@datavision.com"
+  },
+  {
+    "job_title": "Web Developer",
+    "company_name": "Creative Solutions",
+    "location": "Islamabad",
+    "experience_years": 2,
+    "salary": "PKR 120,000 per month",
+    "email": "jobs@creative.com"
+  },
+  {
+    "job_title": null,
+    "company_name": null,
+    "location": null,
+    "experience_years": null,
+    "salary": null,
+    "email": null
+  }
+]

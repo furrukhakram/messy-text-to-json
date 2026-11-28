@@ -1,0 +1,6 @@
+We are looking for a Python Developer at TechSolutions Pvt Ltd in Islamabad. The candidate must have at least 3 years of Python development experience. The salary is PKR 150,000 per month. Interested candidates should send their CV to jobs@techsolutions.com.
+We are looking for an experienced Marketing Manager to join our growing team. The ideal candidate should have strong communication and marketing skills. Interested applicants can send their CV to careers@example.com.
+Urgently need JAVA dev in Lahore!! ABC Technologies hiring. Min 2 yrs exp in java programming. Salary around 120k monthly. Interested? send ur CV at hr@abctech.com
+We are hiring a Data Analyst for our company, DataVision Solutions, based in Karachi. Applicants should have 4 years of experience in data analysis, SQL, and Excel. The offered salary ranges from PKR 100,000 to PKR 160,000 per month. Apply by sending your resume to careers@datavision.com.
+We are hiring a Web Developer at Creative Solutions in Islamabad. Candidate ke paas minimum 2 years ka web development experience hona chahiye. Salary PKR 120,000 per month hogi. Interested candidates apna CV jobs@creative.com par send kar dein.
+uv run extract.py "hello xyz 123 random text nothing meaningful abc"

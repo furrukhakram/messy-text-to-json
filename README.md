@@ -133,27 +133,25 @@ The extraction process allows a maximum of three attempts:
 5. Include the error in the next prompt so Gemini can correct its response.
 6. After three unsuccessful validation attempts, return a clear error.
 
-## 10. Edge Case Testing
+## ## 10. Testing and Edge Cases
 
-The application should be tested with the following scenarios:
+The application was tested using five different job advertisements and additional edge cases.
 
-- Normal job advertisements.
-- Job advertisements with missing information.
-- Empty or whitespace-only input.
-- Job advertisements written in another language.
-- Irrelevant or junk input.
-- Instruction-injection attempts.
+### Job Advertisement Tests
+- Python Developer – Complete job information.
+- Marketing Manager – Missing company, location, experience, and salary.
+- Java Developer – Informal job advertisement format.
+- Data Analyst – Complete job information with a salary range.
+- Web Developer – Mixed English and Roman Urdu.
 
-Example empty-input test:
+### Edge Case Tests
+- Empty input – Correctly displays an error message.
+- Junk text – Returns null values for all fields.
+- Prompt injection – Ignores malicious instructions within the advertisement.
+- Missing information – Represents unavailable fields as null.
 
-```bash
-uv run extract.py ""
-```
-
-Expected error:
-
-```text
-Error: Job advertisement cannot be empty.
+### Retry Mechanism
+The retry mechanism was tested using simulated invalid JSON responses. It successfully retried after a validation error and stopped after three unsuccessful attempts.
 ```
 
 ## 11. GitHub Repository
