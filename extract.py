@@ -92,7 +92,7 @@ def main():
 
     if len(sys.argv) < 2:  #     <<<<<<<--Receives text entered after the script name.->>>>>>>
         print("Error: Job advertisement cannot be empty.", file=sys.stderr)
-    sys.exit(1)
+        sys.exit(1)
 
     job_text = " ".join(sys.argv[1:]).strip()
 
