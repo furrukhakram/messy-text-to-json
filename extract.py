@@ -1,4 +1,4 @@
-import os
+import os    # <<<<<<---loading environment variables-->>>>
 import sys
 import json
 
@@ -31,12 +31,14 @@ def ask(prompt):
         model=GEMINI_MODEL,
         contents=prompt,
         config={
-            "response_mime_type": "application/json",
-            "response_schema": Extracted,
+            "response_mime_type": "application/json",    #<<<<--Tells Gemini to return JSON.-->>>
+            "response_schema": Extracted,                #<<<--Tells Gemini to follow our Extracted Pydantic model.-->>>
         },
     )
-    return response.text
-def load_prompt():
+    return response.text                                #<<<---Tells Gemini to follow your Extracted Pydantic model.-->>
+
+
+def load_prompt():                                           # <<<<--Load the prompt from prompts/extract.txt-->>>>
     with open("prompts/extract.txt", "r", encoding="utf-8") as file:
         return file.read()
 
@@ -63,17 +65,20 @@ Please correct the response and return valid structured JSON.
 """
 
     return full_prompt
+# Pydantic validation and automatic retries.We are catching ValidationError specifically 
+# so that genuine schema-validation failures trigger retries.
+#  We'll handle other errors separately.
 
-def extract_job(job_text):
+def extract_job(job_text):      # <<<---performs extraction and validation.--->>>
     previous_error = None
 
-    for attempt in range(3):
-        prompt =    build_extraction_prompt(job_text, previous_error)
+    for attempt in range(3):       #<<<--Gemini gets a maximum of three attempts-->>>
+        prompt =    build_extraction_prompt(job_text, previous_error)  #<<<<--Builds the prompt, including any previous error-->>>
 
         try:
-            response_text = ask(prompt)
+            response_text = ask(prompt)   # send the prompts to Gemini
 
-            extracted_data = Extracted.model_validate_json(response_text)
+            extracted_data = Extracted.model_validate_json(response_text)   # <<<<--prints the final structured JSON.-->>>
 
             return extracted_data
 
@@ -82,7 +87,10 @@ def extract_job(job_text):
 
     raise ValueError("Failed to extract valid job data after 3 attempts.")
 def main():
-    if len(sys.argv) < 2:
+
+#Fixing the empty-input behavior
+
+    if len(sys.argv) < 2:  #     <<<<<<<--Receives text entered after the script name.->>>>>>>
         print("Error: Job advertisement cannot be empty.", file=sys.stderr)
     sys.exit(1)
 
